@@ -151,6 +151,8 @@ html.dark .logo .logo-d { display: block; }
 
 /* ---------- flujo ---------- */
 .story { height: 600vh; }
+.no3d .story { height: 100vh; height: 100svh; }
+.no3d #gl, .no3d .label, .no3d .st:not([data-in="-1"]) { display: none !important; }
 .flow { position: relative; z-index: 6; background: var(--paper); color: var(--ink); --fg: var(--ink); --muted: #4E4F53; --orange-text: #A8400A; --orange-display: #D24E0D; }
 .wrap { padding-left: max(16px, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 4vw, env(safe-area-inset-right, 0px)); max-width: 1500px; margin: 0 auto; }
 .section { padding-block: clamp(5rem, 11vw, 9rem); }
@@ -237,13 +239,7 @@ html.dark .logo .logo-d { display: block; }
 .steps span { color: var(--muted); font-size: .92rem; }
 .loc { position: relative; margin-top: clamp(3rem, 6vw, 4.5rem); min-height: 520px; display: grid; }
 .map { position: absolute; inset: 0; overflow: hidden; background: #2a3440 url("img/04-fachada-nueva.jpg") center 35% / cover; }
-.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.08) brightness(1.04); }
-.map__tint { position: absolute; inset: 0; pointer-events: none; background: var(--navy); mix-blend-mode: color; opacity: .6; }
-.map__pin { position: absolute; left: 62%; top: 50%; width: 42px; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(20,28,36,.35)); }
-.map__pin svg { display: block; width: 100%; position: relative; }
-.map__pin path { fill: var(--orange); }
-.map__pin circle { fill: #fff; }
-.map__pulse { position: absolute; left: 50%; bottom: -8px; width: 18px; height: 8px; margin-left: -9px; border-radius: 50%; background: rgba(234,89,20,.5); animation: pulse 2s ease-out infinite; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 .loc__card { position: relative; z-index: 2; align-self: center; margin: clamp(16px, 3vw, 36px); width: min(25rem, calc(100% - 32px)); background: #F5F3EF; color: var(--ink); padding: 1.6rem; box-shadow: 0 20px 50px rgba(10,16,22,.35); --muted: #4A4B4F; --line: color-mix(in srgb, var(--ink) 18%, transparent); --orange-text: #A8400A; }
 .loc__card .eyebrow { color: var(--orange-text); margin-top: 1.1rem; }
@@ -279,7 +275,6 @@ html.dark .logo .logo-d { display: block; }
   .dani, .contact { grid-template-columns: minmax(0, 1fr); }
   .loc { min-height: 0; }
   .map { position: relative; aspect-ratio: 4 / 3; }
-  .map__pin { left: 50%; }
   .loc__card { width: auto; margin: -2.5rem 12px 0; }
   .rv { grid-template-columns: minmax(0, 1fr); }
   .rv { grid-template-columns: minmax(0, 1fr); }
@@ -476,7 +471,7 @@ html.dark .logo .logo-d { display: block; }
             <small data-i18n="rv.count">109 reseñas en Google</small>
             <p class="words"><span data-i18n="rv.wl">Lo que más repiten</span><span data-i18n="rv.w">precio · mecánico · eficaz · confianza</span></p>
             <div class="rnav"><button type="button" class="rnav__b" id="rvPrev" aria-label="Reseña anterior">←</button><button type="button" class="rnav__b" id="rvNext" aria-label="Reseña siguiente">→</button></div>
-            <a class="rv__all" href="https://www.google.com/maps/place/Bici+23+Taller/@39.4630665,-0.3953566,17z" target="_blank" rel="noopener" data-i18n="rv.all">Ver todas en Google →</a>
+            <a class="rv__all" href="https://www.google.com/maps/search/?api=1&amp;query=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="rv.all">Ver todas en Google →</a>
           </div>
           <div class="rtrack reveal" id="rvTrack" tabindex="0" aria-label="Reseñas de clientes"><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Rápido, serio y amable. Sobre las 16h se la llevé y estaba arreglada a las 18h. Gracias a ti estoy pasando unas maravillosas vacaciones junto a mis bicis.”</p><figcaption><b>Noelia C.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Se nota que el maestro ama su trabajo. Todo quedó limpio, ajustado y funcionando perfectamente. La relación calidad-precio es excelente.”</p><figcaption><b>Vasyamba O.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“El trato es amable y profesional, los precios son competitivos y las reparaciones se realizan de forma rápida y eficaz. ¡Totalmente recomendable!”</p><figcaption><b>Dmitriy S.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Me ayudó a resolver mi problema de forma rápida y eficaz, algo que otros talleres de la zona no quisieron hacer. Recomiendo este taller al 100 %.”</p><figcaption><b>Nikita M.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Gran profesional y muy buen precio, además de rápido. Lo llevé a montar un manillar y en menos de 24 h ya la tenía lista.”</p><figcaption><b>Adrián C.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard rcard--case"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Una VanMoof S2 con el cable de la asistencia roto. Dani lo soldó, lo montó y la bici hizo 20 km perfecta.”</p><figcaption><b>Vlad R.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Gracias Dani! Ha quedado como nueva!”</p><figcaption><b>Cliente</b><span class="src src--ig">Instagram</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Estoy más tranquilo con la bicicleta de mi hija desde que la revisaste.”</p><figcaption><b>Cliente</b><span class="src src--ig">Instagram</span></figcaption></figure></div>
         </div>
@@ -508,9 +503,7 @@ html.dark .logo .logo-d { display: block; }
         </div>
         <div class="loc reveal" id="donde">
           <div class="map">
-            <iframe title="Mapa: Bici 23 Taller, C/ Pintor Pasqual Capuz 7, València" src="https://www.google.com/maps?q=Bici+23+Taller,+Carrer+del+Pintor+Pasqual+Capuz+7,+46018+Val%C3%A8ncia&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <span class="map__tint" aria-hidden="true"></span>
-            <span class="map__pin" aria-hidden="true"><span class="map__pulse"></span><svg viewBox="0 0 40 52"><path d="M20 0C9 0 0 8.6 0 19.3 0 33.8 20 52 20 52s20-18.2 20-32.7C40 8.6 31 0 20 0z"/><circle cx="20" cy="19" r="7.5"/></svg></span>
+            <iframe title="Mapa: Bici 23 Taller, C/ Pintor Pasqual Capuz 7, València" src="https://maps.google.com/maps?q=Carrer+del+Pintor+Pasqual+Capuz+7,+46018+Val%C3%A8ncia,+Espa%C3%B1a&amp;z=18&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
           <div class="loc__card">
             <div class="loc__top"><img src="img/logo.png" alt="Bici 23 Taller" width="320" height="232"><span class="status" id="openStatus"><i></i><span></span></span></div>
@@ -522,7 +515,7 @@ html.dark .logo .logo-d { display: block; }
             </dl>
             <div class="cta">
               <a class="btn btn--fill" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg><span data-i18n="vi.dir">Cómo llegar</span></a>
-              <a class="btn btn--line" href="https://www.google.com/maps/place/Bici+23+Taller/@39.4630665,-0.3953566,17z" target="_blank" rel="noopener" data-i18n="vi.open2">Abrir en Google Maps</a>
+              <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="vi.open2">Abrir en Google Maps</a>
             </div>
             <p class="note" data-i18n="vi.note">¿Nos buscabas en Avenida Aragón? Nos mudamos en mayo de 2026.</p>
           </div>
@@ -737,6 +730,10 @@ uk: {
     txt.textContent = 'Bici 23 · ' + Math.round(e * 100) + '%';
     if (k < 1) requestAnimationFrame(tick); else done = true;
   })(t0);
+  // sin WebGL o sin 3D a los 12 s: se quita la intro larga para no hacer scroll en vacío
+  const no3d = () => { if (!window.__b23ready) document.documentElement.classList.add('no3d'); };
+  try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) no3d(); } catch (e) { no3d(); }
+  setTimeout(no3d, 12000);
   function finish() { loader.classList.add('out'); document.documentElement.classList.add('is-loaded'); }
   (function wait() { if (done && (window.__b23ready || performance.now() - t0 > 4000)) finish(); else setTimeout(wait, 80); })();
 })();
