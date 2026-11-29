@@ -151,6 +151,8 @@ html.dark .logo .logo-d { display: block; }
 
 /* ---------- flujo ---------- */
 .story { height: 600vh; }
+.no3d .story { height: 100vh; height: 100svh; }
+.no3d #gl, .no3d .label, .no3d .st:not([data-in="-1"]) { display: none !important; }
 .flow { position: relative; z-index: 6; background: var(--paper); color: var(--ink); --fg: var(--ink); --muted: #4E4F53; --orange-text: #A8400A; --orange-display: #D24E0D; }
 .wrap { padding-left: max(16px, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 4vw, env(safe-area-inset-right, 0px)); max-width: 1500px; margin: 0 auto; }
 .section { padding-block: clamp(5rem, 11vw, 9rem); }
@@ -237,13 +239,7 @@ html.dark .logo .logo-d { display: block; }
 .steps span { color: var(--muted); font-size: .92rem; }
 .loc { position: relative; margin-top: clamp(3rem, 6vw, 4.5rem); min-height: 520px; display: grid; }
 .map { position: absolute; inset: 0; overflow: hidden; background: #2a3440 url("img/04-fachada-nueva.jpg") center 35% / cover; }
-.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.08) brightness(1.04); }
-.map__tint { position: absolute; inset: 0; pointer-events: none; background: var(--navy); mix-blend-mode: color; opacity: .6; }
-.map__pin { position: absolute; left: 62%; top: 50%; width: 42px; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(20,28,36,.35)); }
-.map__pin svg { display: block; width: 100%; position: relative; }
-.map__pin path { fill: var(--orange); }
-.map__pin circle { fill: #fff; }
-.map__pulse { position: absolute; left: 50%; bottom: -8px; width: 18px; height: 8px; margin-left: -9px; border-radius: 50%; background: rgba(234,89,20,.5); animation: pulse 2s ease-out infinite; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 .loc__card { position: relative; z-index: 2; align-self: center; margin: clamp(16px, 3vw, 36px); width: min(25rem, calc(100% - 32px)); background: #F5F3EF; color: var(--ink); padding: 1.6rem; box-shadow: 0 20px 50px rgba(10,16,22,.35); --muted: #4A4B4F; --line: color-mix(in srgb, var(--ink) 18%, transparent); --orange-text: #A8400A; }
 .loc__card .eyebrow { color: var(--orange-text); margin-top: 1.1rem; }
@@ -279,7 +275,6 @@ html.dark .logo .logo-d { display: block; }
   .dani, .contact { grid-template-columns: minmax(0, 1fr); }
   .loc { min-height: 0; }
   .map { position: relative; aspect-ratio: 4 / 3; }
-  .map__pin { left: 50%; }
   .loc__card { width: auto; margin: -2.5rem 12px 0; }
   .rv { grid-template-columns: minmax(0, 1fr); }
   .rv { grid-template-columns: minmax(0, 1fr); }
@@ -311,6 +306,12 @@ html.dark .logo .logo-d { display: block; }
   .callbar .btn { justify-content: center; padding: .9rem 1rem; }
   .callbar .btn--wa { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .footer .wrap { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  .callbar { transition: transform .35s var(--ease), opacity .35s; }
+  .callbar.off { transform: translateY(110%); opacity: 0; pointer-events: none; }
+  .hero-logo h1 { font-size: 21vw; }
+  .hero-logo { top: 12vh; }
+  .rcard { min-height: 0; }
+  .rcard figcaption { margin-top: auto; }
 }
 @media (max-width: 520px) {
   .srv { grid-template-columns: minmax(0, 1fr); }
@@ -470,7 +471,7 @@ html.dark .logo .logo-d { display: block; }
             <small data-i18n="rv.count">109 reseñas en Google</small>
             <p class="words"><span data-i18n="rv.wl">Lo que más repiten</span><span data-i18n="rv.w">precio · mecánico · eficaz · confianza</span></p>
             <div class="rnav"><button type="button" class="rnav__b" id="rvPrev" aria-label="Reseña anterior">←</button><button type="button" class="rnav__b" id="rvNext" aria-label="Reseña siguiente">→</button></div>
-            <a class="rv__all" href="https://www.google.com/maps/place/Bici+23+Taller/@39.4630665,-0.3953566,17z" target="_blank" rel="noopener" data-i18n="rv.all">Ver todas en Google →</a>
+            <a class="rv__all" href="https://www.google.com/maps/search/?api=1&amp;query=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="rv.all">Ver todas en Google →</a>
           </div>
           <div class="rtrack reveal" id="rvTrack" tabindex="0" aria-label="Reseñas de clientes"><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Rápido, serio y amable. Sobre las 16h se la llevé y estaba arreglada a las 18h. Gracias a ti estoy pasando unas maravillosas vacaciones junto a mis bicis.”</p><figcaption><b>Noelia C.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Se nota que el maestro ama su trabajo. Todo quedó limpio, ajustado y funcionando perfectamente. La relación calidad-precio es excelente.”</p><figcaption><b>Vasyamba O.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“El trato es amable y profesional, los precios son competitivos y las reparaciones se realizan de forma rápida y eficaz. ¡Totalmente recomendable!”</p><figcaption><b>Dmitriy S.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Me ayudó a resolver mi problema de forma rápida y eficaz, algo que otros talleres de la zona no quisieron hacer. Recomiendo este taller al 100 %.”</p><figcaption><b>Nikita M.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Gran profesional y muy buen precio, además de rápido. Lo llevé a montar un manillar y en menos de 24 h ya la tenía lista.”</p><figcaption><b>Adrián C.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard rcard--case"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Una VanMoof S2 con el cable de la asistencia roto. Dani lo soldó, lo montó y la bici hizo 20 km perfecta.”</p><figcaption><b>Vlad R.</b><span class="src src--g">Google</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Gracias Dani! Ha quedado como nueva!”</p><figcaption><b>Cliente</b><span class="src src--ig">Instagram</span></figcaption></figure><figure class="rcard"><span class="rcard__stars" aria-label="5 estrellas">★★★★★</span><p>“Estoy más tranquilo con la bicicleta de mi hija desde que la revisaste.”</p><figcaption><b>Cliente</b><span class="src src--ig">Instagram</span></figcaption></figure></div>
         </div>
@@ -502,21 +503,19 @@ html.dark .logo .logo-d { display: block; }
         </div>
         <div class="loc reveal" id="donde">
           <div class="map">
-            <iframe title="Mapa: Bici 23 Taller, C/ Pintor Pasqual Capuz 7, València" src="https://www.google.com/maps?q=Bici+23+Taller,+Carrer+del+Pintor+Pasqual+Capuz+7,+46018+Val%C3%A8ncia&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <span class="map__tint" aria-hidden="true"></span>
-            <span class="map__pin" aria-hidden="true"><span class="map__pulse"></span><svg viewBox="0 0 40 52"><path d="M20 0C9 0 0 8.6 0 19.3 0 33.8 20 52 20 52s20-18.2 20-32.7C40 8.6 31 0 20 0z"/><circle cx="20" cy="19" r="7.5"/></svg></span>
+            <iframe title="Mapa: Bici 23 Taller, C/ Pintor Pasqual Capuz 7, València" src="https://maps.google.com/maps?q=Carrer+del+Pintor+Pasqual+Capuz+7,+46018+Val%C3%A8ncia,+Espa%C3%B1a&amp;z=18&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
           <div class="loc__card">
             <div class="loc__top"><img src="img/logo.png" alt="Bici 23 Taller" width="320" height="232"><span class="status" id="openStatus"><i></i><span></span></span></div>
             <p class="eyebrow" data-i18n="vi.eyebrow">Dónde estamos</p>
-            <p class="addr">C/ Pintor Pasqual Capuz, 7<br>46018 València · Patraix</p>
+            <p class="addr">C/ Pintor Pasqual Capuz,&nbsp;7<br>46018 València · Patraix</p>
             <dl class="hours" id="hours">
               <div data-days="1,2,3,4,5,6"><dt data-i18n="vi.ms">Lunes a sábado</dt><dd>10:00 – 19:00</dd></div>
               <div data-days="0"><dt data-i18n="vi.sun">Domingo</dt><dd data-i18n="vi.shut">Cerrado</dd></div>
             </dl>
             <div class="cta">
               <a class="btn btn--fill" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg><span data-i18n="vi.dir">Cómo llegar</span></a>
-              <a class="btn btn--line" href="https://www.google.com/maps/place/Bici+23+Taller/@39.4630665,-0.3953566,17z" target="_blank" rel="noopener" data-i18n="vi.open2">Abrir en Google Maps</a>
+              <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Bici+23+Taller%2C+Carrer+del+Pintor+Pasqual+Capuz+7%2C+46018+Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="vi.open2">Abrir en Google Maps</a>
             </div>
             <p class="note" data-i18n="vi.note">¿Nos buscabas en Avenida Aragón? Nos mudamos en mayo de 2026.</p>
           </div>
@@ -716,6 +715,8 @@ uk: {
     const t = I18N[LANG] || {}, e = I18N.es;
     st.querySelector('span').textContent = isOpen ? (t['vi.isopen'] || e['vi.isopen']) : (t['vi.isclosed'] || e['vi.isclosed']);
   }
+  const cb = document.querySelector('.callbar'), ct = document.getElementById('contacto');
+  if (cb && ct && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => cb.classList.toggle('off', e.isIntersecting)), { rootMargin: '0px 0px -30% 0px' }).observe(ct);
   I18N.es['vi.isopen'] = 'Abierto ahora'; I18N.es['vi.isclosed'] = 'Cerrado ahora';
   openNow(); setInterval(openNow, 60000); addEventListener('langchange', openNow);
   // carga: la bici se dibuja; se va al terminar (o a los 4 s si el 3D no llega)
@@ -729,6 +730,10 @@ uk: {
     txt.textContent = 'Bici 23 · ' + Math.round(e * 100) + '%';
     if (k < 1) requestAnimationFrame(tick); else done = true;
   })(t0);
+  // sin WebGL o sin 3D a los 12 s: se quita la intro larga para no hacer scroll en vacío
+  const no3d = () => { if (!window.__b23ready) document.documentElement.classList.add('no3d'); };
+  try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) no3d(); } catch (e) { no3d(); }
+  setTimeout(no3d, 12000);
   function finish() { loader.classList.add('out'); document.documentElement.classList.add('is-loaded'); }
   (function wait() { if (done && (window.__b23ready || performance.now() - t0 > 4000)) finish(); else setTimeout(wait, 80); })();
 })();
@@ -979,7 +984,9 @@ window.addEventListener('langchange', () => { const i = curType; curType = -1; s
 
 function resize() {
   const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  if (w < h) camera.setViewOffset(w, h, w * .07, h * .14, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
 const onScroll = () => { const max = story.offsetHeight - innerHeight; target = Math.min(1, Math.max(0, scrollY / max)); };
@@ -997,9 +1004,10 @@ function frame(now) {
   if (pastStory) return;
 
   const s = sample(p);
-  const f = camera.aspect < 1 ? Math.min(2, .82 / camera.aspect) : 1;
+  const port = camera.aspect < 1;
+  const f = port ? Math.min(2.5, 1.02 / camera.aspect) : 1;
   const look = V(...s.look), cam = V(...s.cam);
-  if (camera.aspect < 1) { look.y -= .12; cam.y -= .12; }
+  if (port) { look.y -= .12; cam.y -= .12; }
   camera.position.copy(look).add(cam.sub(look).multiplyScalar(f));
   camera.lookAt(look);
   holder.rotation.y = s.rot;
@@ -1047,7 +1055,8 @@ function frame(now) {
     a.getWorldPosition(tmp); tmp.project(camera);
     const x = (tmp.x * W2) + W2, y = (-tmp.y * H2) + H2;
     const k = innerWidth < 600 ? .55 : 1;
-    const lx = x + (+el.dataset.dx) * k, ly = y + (+el.dataset.dy) * k;
+    let lx = x + (+el.dataset.dx) * k; const ly = y + (+el.dataset.dy) * k;
+    if (k < 1) { const lw = (el.firstElementChild || el).offsetWidth + 14; lx = el.classList.contains('left') ? Math.max(lw, lx) : Math.min(innerWidth - lw, lx); }
     el.style.opacity = lv; el.style.transform = `translate(${lx + (el.classList.contains('left') ? -6 : 6)}px, ${ly}px)`;
     lines[i].setAttribute('x1', x); lines[i].setAttribute('y1', y); lines[i].setAttribute('x2', lx); lines[i].setAttribute('y2', ly);
     lines[i].style.opacity = dots[i].style.opacity = lv;
