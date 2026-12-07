@@ -2,7 +2,7 @@
 
 Web de **Bici 23 Taller**, taller de bicicletas en Patraix (València). C/ Pintor Pasqual Capuz, 7 · 698 99 98 49.
 
-**Web publicada:** https://aromerorausell-sys.github.io/bici23taller/
+**Web publicada:** https://bici23.es/
 
 Una bici en 3D (Three.js, modelada por código) que se dibuja, se despieza y cambia de tipo con el scroll; después servicios, Dani y reseñas, y contacto con llamada, WhatsApp, horario y dirección. Idiomas: ES / EN / RU / UK.
 
